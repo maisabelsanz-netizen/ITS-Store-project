@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="js-files/main.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Food-blend Store | Home</title>
+</head>
+<body>
+  <header>
+    <h1>Food-blend Store</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#cart">Cart<span class="bag-count">(0)</span></a></li>
+        </ul>
+      </nav>
+  </header>
+  <main>
+  <!-- Add/Edit form section -->     
+        <div class="form-container"> 
+          <form id="product-form">    
+            <h2>Add and edit a product</h2> 
+
+            <label for="title">Product Name:</label>
+            <input type="text" id="title" name="product_title" placeholder="Product name" required>
+
+            <label for="number">Price:</label>
+            <input type="number" id="number" name="price" min="0" step="0.01" placeholder="0.00" required>
+
+            <label for="image">Select a URL (optional):</label>
+            <input id="image" type="url" placeholder="https://example.com/image.jpg">
+
+            <button class="add-btn" id="submit-btn" type="submit">Add your product</button>
+          </form>
+        </div>
+    
+     <!-- Filters panel --> 
+        <div class="filters panel">
+          <h2>Personalize your search</h2>
+          <input type="search" id="search" placeholder="Search by name..." aria-label="Search products by name">
+
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="all">All</option>
+            <option value="groceries">Groceries</option>
+            <option value="kitchen-accessories">Kitchen Accessories</option>
+          </select>  
+
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="default">Sort by price</option>
+            <option value="low">Low to high</option>
+            <option value="high">High to low</option>
+          </select>
+        </div>     
+      <section class="products-catalogue" id="catalogue"></section> 
+    
+      <!-- Cart aside-->
+    <aside id="cart">   
+      <div id="cart-empty" class="empty-state" hidden>
+        <h3>Your cart is empty &#9633;</h3>
+      </div>     
+      <div id="bag"></div>
+      <div id="order-summary" hidden>
+      <p><strong>Items:</strong> <span id="cart-count-detail">0</span></p>
+      <p><strong>Total:</strong> <span id="cart-total">$0.00</span></p>
+      <button id="checkout" type="button">Place simulated order &#8594;</button>
+      </div>
+      <div id="order-confirmation" hidden></div>
+    </aside>
+
+      <!-- Products catalogue (list) -->
+    <div class="catalogue-main">
+      <h2>Our products <span id="result-count"></span></h2>
+      <div class="products" id="product-list"></div>
+    </div>
+
+      <!-- Div message -->
+    <div id="cart-message" class="cart-message" role="status" hidden></div>
+  
+  </main> 
+  <footer>
+    <p>&copy; 2026 Food-blend Store. All rights reserved.</p>    
+  </footer>  
+</body>
+</html>
