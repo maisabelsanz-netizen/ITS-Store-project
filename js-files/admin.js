@@ -1,7 +1,9 @@
 import { createProduct, updateProduct, deleteProduct } from "./api.js";
 import { saveLocalProducts } from "./storage.js";
+import { handleCheckout } from "./cart.js";
 
-let products, refresh, showMessage;
+//Shared variables for initAdmin (CRUD form)
+let products, refresh, showMessage; 
 let editingId = null; 
 
 const form = document.getElementById("product-form");
@@ -10,7 +12,8 @@ const priceInput = document.getElementById("number");
 const imageInput = document.getElementById("image");
 const submitBtn = document.getElementById("submit-btn");
 
-
+//Function that saves new data into products(LocalStorage), avslutar redigeringsläget, tömmer förmularet och
+//anropar refresh() för att rita om listan, sist visar meddelande
 function done(text) {
     saveLocalProducts(products.filter((p) => p.local));
     editingId = null;
@@ -20,6 +23,8 @@ function done(text) {
     showMessage(text);
 }
 
+// visar formuläret, sparar product med id, fyller o fälten med dess värdebn
+//och byter knapptexten med "savechanges"
 export function startEdit(product) {
     form.hidden = false;
     editingId = product.id;
@@ -28,7 +33,8 @@ export function startEdit(product) {
     imageInput.value = product.thumbnail;
     submitBtn.textContent = "Save changes";
 }
-
+// Function som tar bort producter med API:funktioner from api.js
+//anväder methoder splice() och indexOf 
 export async function removeProduct(product) {
     try {
         if (!product.local) await deleteProduct(product.id);
@@ -58,6 +64,7 @@ export function initAdmin(options) {
             const product = products.find((p) => p.id === editingId);
             const changes = { title, price, thumbnail };
             if (!product.local) await updateProduct(editingId, changes);
+            saveLocalProducts();
             handleCheckout();
             Object.assign(product, changes);
             done("Product updated!");

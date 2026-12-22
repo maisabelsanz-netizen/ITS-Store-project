@@ -16,7 +16,7 @@ function money(amount) {
   return "$" + Number(amount).toFixed(2);
 }
 
-//Export function that set each cart item.
+//Export function that set each cart item. 
 export function setProducts(list) {
   products = list;
     const cart = getCart();
@@ -78,7 +78,7 @@ export function render() {
 }
 
 // function shows hidden div with a confirmation
-function handleCheckout() {
+export function handleCheckout() {
   if (getCart().length === 0) 
     return;
     confirmation.hidden = false;
@@ -90,7 +90,7 @@ function handleCheckout() {
     clearCart();
 }
 
-// Check cart-clicks function 
+// Check cart-clicks function (buttons)
 function handleCartClick(event) {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
@@ -105,7 +105,7 @@ function handleCartClick(event) {
   if (action === "remove") setQuantity (id, 0);
 }
  
-// EventListeners for cart 
+// EventListeners for cart (vid 'cart: changed' upptaderas räknaren och korgen)
 window.addEventListener('cart:changed', () => {
   updateBagCount();
   render();
